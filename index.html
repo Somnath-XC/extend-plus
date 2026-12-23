@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Title and description are set by the page (useSEO, from src/pages/extend/data.ts) -->
+  <title>Extend+ – XtraCover</title>
+  <link rel="icon" type="image/x-icon" href="https://images.xtracover.com/StaticImages/mobile_img/xtra/favicon.ico" />
+  <!-- v2 fonts: Inter, Sora, JetBrains Mono + Material Symbols icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Fonts load without blocking first paint (text swaps in; icons stay hidden until their font is ready, see .icons-ready) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function ready() { root.classList.add('icons-ready'); }
+      window.xcIconsLoaded = function () {
+        setTimeout(function () {
+          if (document.fonts && document.fonts.load) document.fonts.load('24px "Material Symbols Outlined"').then(ready, ready);
+          else ready();
+        }, 0);
+      };
+      setTimeout(ready, 4000); // never leave icons hidden if the font request fails
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet" media="print" onload="this.media='all'; xcIconsLoaded()" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" /><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet" /></noscript>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
