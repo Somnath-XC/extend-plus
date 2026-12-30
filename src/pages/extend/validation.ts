@@ -17,7 +17,7 @@ export function buildExtendSchema(rules: ExtendEligibility) {
       model: required("Model").min(2, "Enter the model name"),
       // optional: the format is only checked when a value is entered (see superRefine)
       imeiSerial: z.string(),
-      purchaseDate: required("Purchase date"),
+      deviceAge: required("Device age"),
       invoiceValue: required("Invoice value"),
       purchaseSource: required("Purchase source"),
       addressLine: required("Address").min(5, "Address must be at least 5 characters"),
@@ -37,17 +37,6 @@ export function buildExtendSchema(rules: ExtendEligibility) {
             message: v.deviceType === "mobile" ? "IMEI must be exactly 15 digits" : "Enter a valid serial number (6–25 letters or digits)",
           });
         }
-      }
-
-      if (v.purchaseDate) {
-        const bought = new Date(`${v.purchaseDate}T00:00:00`);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const ageDays = Math.floor((today.getTime() - bought.getTime()) / 86_400_000);
-        if (Number.isNaN(ageDays)) ctx.addIssue({ code: "custom", path: ["purchaseDate"], message: "Enter a valid date" });
-        else if (ageDays < 0) ctx.addIssue({ code: "custom", path: ["purchaseDate"], message: "Purchase date cannot be in the future" });
-        else if (ageDays > rules.maxDeviceAgeDays)
-          ctx.addIssue({ code: "custom", path: ["purchaseDate"], message: `Devices older than ${rules.maxDeviceAgeDays} days are not eligible` });
       }
 
       if (v.invoiceValue) {

@@ -37,6 +37,8 @@ export interface ExtendBannerContent {
 export interface ExtendFormOptions {
   deviceTypes: (Option<DeviceType> & { icon: string })[];
   brands: Record<DeviceType, Option[]>;
+  /** Approximate time since purchase; customers rarely remember the exact date */
+  deviceAges: Option[];
   purchaseSources: Option[];
   states: Option[];
 }
@@ -62,8 +64,6 @@ export interface ExtendFormCopy {
 }
 
 export interface ExtendEligibility {
-  /** Devices bought longer ago than this cannot be registered */
-  maxDeviceAgeDays: number;
   minInvoiceValue: number;
   maxInvoiceValue: number;
 }
@@ -140,7 +140,7 @@ export interface ExtendRegistrationValues {
   brand: string;
   model: string;
   imeiSerial: string;
-  purchaseDate: string;
+  deviceAge: string;
   invoiceValue: string;
   purchaseSource: string;
   addressLine: string;

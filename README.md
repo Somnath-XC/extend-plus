@@ -7,7 +7,7 @@ The XtraCover Extend+ page as its own app, separated from the main BuyBack Guara
 ```bash
 npm install
 cp .env.example .env   # optional
-npm run dev            # http://localhost:5014
+npm run dev            # http://localhost:5014/extend-plus/
 npm run build          # type check + production build into dist/
 ```
 
@@ -15,7 +15,7 @@ npm run build          # type check + production build into dist/
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `BASE_PATH` | Path the app is served under (Vite `base`), e.g. `/buyback-guarantee/extend-plus/` | `/` |
+| `BASE_PATH` | Path the app is served under (Vite `base`), e.g. `/buyback-guarantee/extend-plus/` | `/extend-plus/` |
 | `VITE_MAIN_SITE_URL` | Root of the main BBG app. Header, footer and "Terms" links point there | `/buyback-guarantee` |
 
 Sign-in state in the header is read from the same `localStorage` keys as the main app, so it is shared only when both apps run on the same domain.

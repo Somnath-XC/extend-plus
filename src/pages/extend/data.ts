@@ -152,6 +152,12 @@ export const EXTEND_CONTENT: ExtendPageContent = {
         { value: "other", label: "Other" },
       ],
     },
+    deviceAges: [
+      { value: "under-6-months", label: "Less than 6 months" },
+      { value: "6-12-months", label: "6 to 12 months" },
+      { value: "12-18-months", label: "12 to 18 months" },
+      { value: "over-18-months", label: "More than 18 months" },
+    ],
     purchaseSources: [
       { value: "brand-store", label: "Brand store / website" },
       { value: "amazon", label: "Amazon" },
@@ -186,7 +192,6 @@ export const EXTEND_CONTENT: ExtendPageContent = {
   },
 
   eligibility: {
-    maxDeviceAgeDays: 365,
     minInvoiceValue: 5000,
     maxInvoiceValue: 500000,
   },
@@ -200,7 +205,7 @@ export const EMPTY_REGISTRATION: ExtendRegistrationValues = {
   brand: "",
   model: "",
   imeiSerial: "",
-  purchaseDate: "",
+  deviceAge: "",
   invoiceValue: "",
   purchaseSource: "",
   addressLine: "",

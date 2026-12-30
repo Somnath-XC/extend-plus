@@ -13,13 +13,6 @@ interface Props {
   eligibility: ExtendEligibility;
 }
 
-/** App-relative link for a plain anchor (needed for new-tab links when the app runs under a base path). */
-
-const todayISO = () => {
-  const d = new Date();
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
-};
-
 export function ExtendRegistrationForm({ copy, options, eligibility }: Props) {
   const { toast } = useToast();
   const form = useExtendRegistration(eligibility);
@@ -141,8 +134,8 @@ export function ExtendRegistrationForm({ copy, options, eligibility }: Props) {
               placeholder={isMobile ? "15-digit IMEI" : "Device serial number"}
             />
           </Field>
-          <Field id="purchaseDate" label="Purchase date" required error={errorFor("purchaseDate")}>
-            <input {...bind("purchaseDate")} type="date" max={todayISO()} />
+          <Field id="deviceAge" label={`How old is your ${isMobile ? "phone" : "laptop"}?`} required error={errorFor("deviceAge")}>
+            <Select {...bind("deviceAge")} options={options.deviceAges} placeholder="Select approximate age" />
           </Field>
           <Field id="invoiceValue" label="Invoice value" required error={errorFor("invoiceValue")}>
             <div className="input-affix">
