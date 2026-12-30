@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build -- --outDir dist/extend-plus",
+  "outputDirectory": "dist",
+  "redirects": [{ "source": "/", "destination": "/extend-plus/", "permanent": false }]
+}
