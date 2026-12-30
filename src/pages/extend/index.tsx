@@ -6,6 +6,7 @@ import { ExtendBanner } from "./components/ExtendBanner";
 import { ExtendHowItWorks } from "./components/ExtendHowItWorks";
 import { ExtendRegistrationForm } from "./components/ExtendRegistrationForm";
 import { ExtendSidebar } from "./components/ExtendSidebar";
+import { ExtendTestimonials } from "./components/ExtendTestimonials";
 import { EXTEND_CONTENT_QUERY_KEY, fetchExtendContent } from "./service";
 import type { ExtendPageContent } from "./types";
 import "./extend.css";
@@ -16,7 +17,7 @@ function ExtendContent({ content }: { content: ExtendPageContent }) {
 
   useSEO(content.seo);
 
-  // Order: banner → register → how it works
+  // Order: banner → register → how it works → social proof
   return (
     <main className="page ext-page">
       <ExtendBanner content={content.banner} onCtaClick={scrollToForm} />
@@ -31,6 +32,7 @@ function ExtendContent({ content }: { content: ExtendPageContent }) {
         </div>
       </section>
       <ExtendHowItWorks content={content.howItWorks} />
+      <ExtendTestimonials content={content.testimonials} />
     </main>
   );
 }

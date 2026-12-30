@@ -1,6 +1,7 @@
 import { siteHref } from "@/lib/site";
 import { Icon, Reveal } from "@/shell/ui";
 import type { ExtendBannerContent } from "../types";
+import { ExtendBannerVisual } from "./ExtendBannerVisual";
 
 interface Props {
   content: ExtendBannerContent;
@@ -38,6 +39,7 @@ export function ExtendBanner({ content, onCtaClick }: Props) {
             ))}
           </dl>
         </Reveal>
+        <ExtendBannerVisual scenes={content.scenes} />
       </div>
     </section>
   );

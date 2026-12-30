@@ -10,6 +10,16 @@ export interface Option<T extends string = string> {
   label: string;
 }
 
+export type BannerSceneId = "repair" | "sell" | "upgrade";
+
+/** One benefit played by the banner animation */
+export interface BannerScene {
+  id: BannerSceneId;
+  icon: string;
+  label: string;
+  text: string;
+}
+
 export interface BannerStat {
   value: string;
   label: string;
@@ -25,6 +35,7 @@ export interface ExtendBannerContent {
   ctaLabel: string;
   secondaryCta: { label: string; href: string };
   stats: BannerStat[];
+  scenes: BannerScene[];
 }
 
 export interface ExtendFormOptions {
@@ -77,11 +88,24 @@ export interface ExtendHowItWorksContent extends SectionHeading {
   steps: ExtendStep[];
 }
 
+export interface ExtendTestimonial {
+  quote: string;
+  name: string;
+  /** 1–5 */
+  rating: number;
+  role: string;
+}
+
+export interface ExtendTestimonialsContent extends SectionHeading {
+  items: ExtendTestimonial[];
+}
+
 /** Everything the page renders. Today it comes from data.ts; later from an API. */
 export interface ExtendPageContent {
   seo: { title: string; description: string };
   banner: ExtendBannerContent;
   howItWorks: ExtendHowItWorksContent;
+  testimonials: ExtendTestimonialsContent;
   form: ExtendFormCopy;
   options: ExtendFormOptions;
   sidebar: ExtendSidebarContent;
