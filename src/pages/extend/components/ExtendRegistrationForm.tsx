@@ -40,9 +40,9 @@ export function ExtendRegistrationForm({ copy, options, eligibility }: Props) {
     }
   }
 
-  /** Wires an input/select to form state; `hint` adds helper text under it. */
-  const bind = (key: Exclude<ExtendFieldName, "acceptTerms" | "deviceType">, hint?: string) => ({
-    ...controlProps(key, errorFor(key), !!hint),
+  /** Wires an input/select to form state. */
+  const bind = (key: Exclude<ExtendFieldName, "acceptTerms" | "deviceType">) => ({
+    ...controlProps(key, errorFor(key)),
     value: values[key],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setField(key, e.target.value),
     onBlur: () => markTouched(key),
@@ -59,9 +59,6 @@ export function ExtendRegistrationForm({ copy, options, eligibility }: Props) {
         <div className="review ext-success-review">
           <div className="kv"><span>Reference ID</span><span className="mono">{form.result.referenceId}</span></div>
           <div className="kv"><span>Name</span><span>{values.fullName}</span></div>
-          {values.imeiSerial.trim() && (
-            <div className="kv"><span>{isMobile ? "IMEI" : "Serial number"}</span><span className="mono">{values.imeiSerial}</span></div>
-          )}
         </div>
         <button type="button" className="btn btn-secondary btn-lg" onClick={form.reset} data-testid="button-extend-register-another">
           <Icon name="add" /> {copy.registerAnotherLabel}
@@ -117,22 +114,6 @@ export function ExtendRegistrationForm({ copy, options, eligibility }: Props) {
           </Field>
           <Field id="model" label="Model" required error={errorFor("model")}>
             <input {...bind("model")} placeholder={isMobile ? "e.g. Galaxy S24" : "e.g. Aspire 7"} />
-          </Field>
-          <Field
-            id="imeiSerial"
-            label={isMobile ? "IMEI number" : "Serial number"}
-            optional
-            error={errorFor("imeiSerial")}
-            hint={isMobile ? "Dial *#06# to see your IMEI" : "Printed under the laptop or on the box"}
-          >
-            <input
-              {...bind("imeiSerial", "hint")}
-              className={`${bind("imeiSerial").className} mono`}
-              inputMode={isMobile ? "numeric" : "text"}
-              maxLength={isMobile ? 15 : 25}
-              autoComplete="off"
-              placeholder={isMobile ? "15-digit IMEI" : "Device serial number"}
-            />
           </Field>
           <Field id="deviceAge" label={`How old is your ${isMobile ? "phone" : "laptop"}?`} required error={errorFor("deviceAge")}>
             <Select {...bind("deviceAge")} options={options.deviceAges} placeholder="Select approximate age" />

@@ -17,22 +17,8 @@ const SOCIAL = [
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   {
-    title: "Services",
-    links: [
-      ["Sell Phone", "https://www.xtracover.com/sell"],
-      ["Sell Apple iPhones", "https://www.xtracover.com/sell/mobiles/apple"],
-      ["Buy Phones", "https://www.xtracover.com/buy-refurbished"],
-      ["Buy Refurbished iPhones", "https://www.xtracover.com/buy-refurbished/mobiles/apple"],
-      ["Register Warranty", "https://warranty.xtracover.com/register"],
-    ],
-  },
-  {
     title: "Quick Links",
     links: [
-      ["Buy BuyBack Guarantee", "/check"],
-      ["Register Your Device", "/register"],
-      ["How It Works", "/how-it-works"],
-      ["My Orders", "/customer/orders"],
       ["My Claims", "/customer/claims"],
       ["Terms & Conditions", "/terms-and-conditions"],
     ],
@@ -69,7 +55,7 @@ export function FooterV2() {
               <img src={logo} alt="XtraCover. Reuse. Extend. Save." width={138} height={34} loading="lazy" decoding="async" />
             </span>
             <p style={{ marginTop: 16, maxWidth: 320 }}>
-              BuyBack Guarantee locks a resale value for your phone or laptop on the day you buy the plan.
+              Extend+ Protection gives your phone or laptop repair support after the brand warranty ends.
             </p>
             <h4 style={{ marginTop: 20 }}>Follow us</h4>
             <div className="footer-social">
@@ -95,7 +81,6 @@ export function FooterV2() {
         </div>
         <div className="footer-base">
           <span>Copyright © {new Date().getFullYear()} XtraCover All rights reserved</span>
-          <span>All prices include 18% GST</span>
         </div>
       </div>
     </footer>

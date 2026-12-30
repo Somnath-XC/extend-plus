@@ -19,11 +19,8 @@ export function useExtendRegistration(rules: ExtendEligibility) {
   function setField<K extends ExtendFieldName>(key: K, value: ExtendRegistrationValues[K]) {
     setValues((v) => {
       const next = { ...v, [key]: value };
-      // brand lists and IMEI/serial rules differ per device type
-      if (key === "deviceType" && value !== v.deviceType) {
-        next.brand = "";
-        next.imeiSerial = "";
-      }
+      // brand lists differ per device type
+      if (key === "deviceType" && value !== v.deviceType) next.brand = "";
       return next;
     });
     if (mutation.isError) mutation.reset();

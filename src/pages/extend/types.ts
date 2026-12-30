@@ -10,12 +10,6 @@ export interface Option<T extends string = string> {
   label: string;
 }
 
-export interface BannerHighlight {
-  icon: string;
-  title: string;
-  text: string;
-}
-
 export interface BannerStat {
   value: string;
   label: string;
@@ -30,7 +24,6 @@ export interface ExtendBannerContent {
   subtitle: string;
   ctaLabel: string;
   secondaryCta: { label: string; href: string };
-  highlights: BannerHighlight[];
   stats: BannerStat[];
 }
 
@@ -46,7 +39,7 @@ export interface ExtendFormOptions {
 export interface ExtendSidebarContent {
   benefitsTitle: string;
   benefits: string[];
-  help: { title: string; text: string; phone: string; email: string };
+  help: { title: string; text: string; email: string };
 }
 
 export interface ExtendFormCopy {
@@ -74,58 +67,21 @@ export interface SectionHeading {
   subtitle?: string;
 }
 
-export interface ExtendIntroContent extends SectionHeading {
-  /** Opening line under the heading */
-  lead: string;
-  /** What the plan does, one card each */
-  pillars: { icon: string; title: string; text: string }[];
-  factsTitle: string;
-  facts: { icon: string; text: string }[];
-}
-
 export interface ExtendStep {
   icon: string;
   title: string;
   text: string;
-  badge?: string;
 }
 
 export interface ExtendHowItWorksContent extends SectionHeading {
-  ctaLabel: string;
   steps: ExtendStep[];
-}
-
-export interface ExtendTestimonial {
-  quote: string;
-  name: string;
-  /** 1–5 */
-  rating: number;
-  role: string;
-}
-
-export interface ExtendTestimonialsContent extends SectionHeading {
-  items: ExtendTestimonial[];
-}
-
-export interface ExtendFaqItem {
-  question: string;
-  answer: string;
-  /** Optional bullet list shown after the answer */
-  points?: string[];
-}
-
-export interface ExtendFaqContent extends SectionHeading {
-  items: ExtendFaqItem[];
 }
 
 /** Everything the page renders. Today it comes from data.ts; later from an API. */
 export interface ExtendPageContent {
   seo: { title: string; description: string };
   banner: ExtendBannerContent;
-  intro: ExtendIntroContent;
   howItWorks: ExtendHowItWorksContent;
-  testimonials: ExtendTestimonialsContent;
-  faq: ExtendFaqContent;
   form: ExtendFormCopy;
   options: ExtendFormOptions;
   sidebar: ExtendSidebarContent;
@@ -139,7 +95,6 @@ export interface ExtendRegistrationValues {
   deviceType: DeviceType;
   brand: string;
   model: string;
-  imeiSerial: string;
   deviceAge: string;
   invoiceValue: string;
   purchaseSource: string;

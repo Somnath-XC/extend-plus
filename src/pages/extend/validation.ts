@@ -15,8 +15,6 @@ export function buildExtendSchema(rules: ExtendEligibility) {
       deviceType: z.enum(["mobile", "laptop"]),
       brand: required("Brand"),
       model: required("Model").min(2, "Enter the model name"),
-      // optional: the format is only checked when a value is entered (see superRefine)
-      imeiSerial: z.string(),
       deviceAge: required("Device age"),
       invoiceValue: required("Invoice value"),
       purchaseSource: required("Purchase source"),
@@ -27,18 +25,6 @@ export function buildExtendSchema(rules: ExtendEligibility) {
       acceptTerms: z.boolean().refine((v) => v, "Please accept the terms to continue"),
     })
     .superRefine((v, ctx) => {
-      const serial = v.imeiSerial.trim();
-      if (serial) {
-        const ok = v.deviceType === "mobile" ? /^\d{15}$/.test(serial) : /^[A-Za-z0-9-]{6,25}$/.test(serial);
-        if (!ok) {
-          ctx.addIssue({
-            code: "custom",
-            path: ["imeiSerial"],
-            message: v.deviceType === "mobile" ? "IMEI must be exactly 15 digits" : "Enter a valid serial number (6–25 letters or digits)",
-          });
-        }
-      }
-
       if (v.invoiceValue) {
         const n = Number(v.invoiceValue);
         if (!Number.isFinite(n) || n < rules.minInvoiceValue || n > rules.maxInvoiceValue) {

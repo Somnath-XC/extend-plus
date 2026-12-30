@@ -38,18 +38,6 @@ export function ExtendBanner({ content, onCtaClick }: Props) {
             ))}
           </dl>
         </Reveal>
-
-        <div className="ext-highlights" role="list">
-          {content.highlights.map((h, i) => (
-            <Reveal key={h.title} delay={0.1 + i * 0.08} className="ext-highlight" role="listitem">
-              <span className="ext-highlight-i"><Icon name={h.icon} /></span>
-              <div>
-                <b>{h.title}</b>
-                <p>{h.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

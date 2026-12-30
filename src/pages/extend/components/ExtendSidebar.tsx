@@ -18,7 +18,6 @@ export function ExtendSidebar({ content }: { content: ExtendSidebarContent }) {
       <div className="card card-pad ext-help">
         <h2 className="h3 ext-side-title">{content.help.title}</h2>
         <p className="muted small">{content.help.text}</p>
-        <a href={`tel:${content.help.phone.replace(/\s/g, "")}`}><Icon name="call" /> {content.help.phone}</a>
         <a href={`mailto:${content.help.email}`}><Icon name="mail" /> {content.help.email}</a>
       </div>
     </aside>
