@@ -2,16 +2,23 @@ import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
-/** Vite answers 404 for the base path without its trailing slash; send /extend-plus to /extend-plus/ instead. */
-function redirectToBase(base: string): Plugin {
+/** Serves the page at /extend-plus, without a trailing slash; / and /extend-plus/ redirect there. vercel.json does the same in production. */
+function noTrailingSlash(base: string): Plugin {
+  const page = base.slice(0, -1);
   const middleware: Connect.NextHandleFunction = (req, res, next) => {
     const [pathname, query] = (req.url ?? "").split("?");
-    if (base === "/" || pathname !== base.slice(0, -1)) return next();
-    res.writeHead(302, { Location: base + (query ? `?${query}` : "") });
-    res.end();
+    const search = query ? `?${query}` : "";
+    if (page && (pathname === "/" || pathname === base)) {
+      res.writeHead(302, { Location: page + search });
+      res.end();
+      return;
+    }
+    // Vite itself only knows the page by its base path, which ends with a slash
+    if (page && pathname === page) req.url = base + search;
+    next();
   };
   return {
-    name: "redirect-to-base",
+    name: "no-trailing-slash",
     configureServer: (server) => void server.middlewares.use(middleware),
     configurePreviewServer: (server) => void server.middlewares.use(middleware),
   };
@@ -23,7 +30,7 @@ export default defineConfig(({ mode }) => {
   const base = env.BASE_PATH || "/extend-plus/";
   return {
     base,
-    plugins: [react(), redirectToBase(base)],
+    plugins: [react(), noTrailingSlash(base)],
     resolve: {
       alias: { "@": path.resolve(import.meta.dirname, "src") },
     },

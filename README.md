@@ -7,7 +7,7 @@ The XtraCover Extend+ page as its own app, separated from the main BuyBack Guara
 ```bash
 npm install
 cp .env.example .env   # optional
-npm run dev            # http://localhost:5014/extend-plus/
+npm run dev            # http://localhost:5014/extend-plus
 npm run build          # type check + production build into dist/
 ```
 
