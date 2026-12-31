@@ -10,7 +10,7 @@ export interface Option<T extends string = string> {
   label: string;
 }
 
-export type BannerSceneId = "repair" | "sell" | "upgrade";
+export type BannerSceneId = "sell" | "upgrade";
 
 /** One benefit played by the banner animation */
 export interface BannerScene {
@@ -50,7 +50,7 @@ export interface ExtendFormOptions {
 export interface ExtendSidebarContent {
   benefitsTitle: string;
   benefits: string[];
-  help: { title: string; text: string; email: string };
+  help: { title: string; text: string; link: { label: string; href: string } };
 }
 
 export interface ExtendFormCopy {

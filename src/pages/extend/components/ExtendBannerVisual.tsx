@@ -8,59 +8,12 @@ const SCENE_MS = 5500;
 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/** Shattered glass: jagged rays from the point of impact, joined by broken rings. Fixed offsets, so every visitor sees the same crack. */
-const CRACK = (() => {
-  const cx = 132, cy = 120;
-  const jitter = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x) - 0.5; };
-  const radii = [0, 16, 38, 72, 120, 190, 300, 420];
-  const rays = Array.from({ length: 13 }, (_, i) =>
-    radii.map((r, j) => {
-      const a = (i / 13) * Math.PI * 2 + jitter(i + 1) * 0.3 + jitter(i * 9 + j) * 0.16;
-      const d = r * (1 + jitter(i * 5 + j * 3) * 0.3);
-      return [cx + Math.cos(a) * d, cy + Math.sin(a) * d].map((v) => v.toFixed(1)).join(" ");
-    }),
-  );
-  const lines = rays.map((p) => `M${p.join(" L")}`);
-  const rings = rays.flatMap((p, i) => [1, 2, 3, 4, 5].filter((j) => j < 3 || jitter(i * 7 + j) > -0.12).map((j) => `M${p[j]} L${rays[(i + 1) % rays.length][j]}`));
-  return [...lines, ...rings].join(" ");
-})();
-
 function StatusBar() {
   return (
     <div className="ext-ph-status">
       <span>9:41</span>
       <span><Icon name="signal_cellular_alt" /><Icon name="wifi" /><Icon name="battery_full" /></span>
     </div>
-  );
-}
-
-const APPS: [string, string][] = [
-  ["call", "#22b35e"], ["chat", "#2f80ed"], ["photo_camera", "#5b6478"], ["mail", "#e8513a"],
-  ["calendar_month", "#f2994a"], ["map", "#1aa394"], ["music_note", "#d6336c"], ["settings", "#7a8499"],
-];
-
-/** The screen shatters, a scan passes over it, and the glass is whole again. */
-function RepairScene() {
-  return (
-    <motion.div className="ext-ph-home" animate={{ x: [0, -7, 6, -4, 3, 0] }} transition={{ delay: 0.8, duration: 0.45 }}>
-      <StatusBar />
-      <div className="ext-ph-clock"><b>9:41</b><span>Tuesday, 12 May</span></div>
-      <div className="ext-ph-apps">
-        {APPS.map(([icon, color]) => <span key={icon} style={{ background: color }}><Icon name={icon} fill /></span>)}
-      </div>
-      <motion.div className="ext-ph-broken" initial={{ opacity: 0, clipPath: "inset(0% 0% 0% 0%)" }} animate={{ opacity: 1, clipPath: "inset(100% 0% 0% 0%)" }} transition={{ opacity: { delay: 0.8, duration: 0.05 }, clipPath: { delay: 2.3, duration: 1.2, ease: "linear" } }}>
-        <svg viewBox="0 0 200 430" preserveAspectRatio="xMidYMid slice">
-          <path className="shade" d={CRACK} />
-          <path className="glass" d={CRACK} />
-          <circle cx="132" cy="120" r="7" />
-        </svg>
-      </motion.div>
-      <motion.span className="ext-ph-scan" initial={{ top: "0%", opacity: 0 }} animate={{ top: "100%", opacity: [0, 1, 1, 0] }} transition={{ delay: 2.3, duration: 1.2, ease: "linear" }} />
-      <motion.div className="ext-ph-note" initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.6, duration: 0.45, ease: EASE }}>
-        <Icon name="check_circle" fill />
-        <span><b>Repair complete</b>Ready to use again</span>
-      </motion.div>
-    </motion.div>
   );
 }
 
@@ -107,10 +60,10 @@ function UpgradeScene() {
   );
 }
 
-const SCENES: Record<BannerSceneId, () => JSX.Element> = { repair: RepairScene, sell: SellScene, upgrade: UpgradeScene };
+const SCENES: Record<BannerSceneId, () => JSX.Element> = { sell: SellScene, upgrade: UpgradeScene };
 
 /**
- * Phone that plays the three plan benefits in a loop. A tab jumps to its scene and the loop goes on from there;
+ * Phone that plays the plan benefits in a loop. A tab jumps to its scene and the loop goes on from there;
  * the last button pauses it. It waits while off screen. Reduced motion (MotionConfig in Shell) drops the movement, not the loop.
  */
 export function ExtendBannerVisual({ scenes }: { scenes: BannerScene[] }) {

@@ -55,7 +55,7 @@ export function FooterV2() {
               <img src={logo} alt="XtraCover. Reuse. Extend. Save." width={138} height={34} loading="lazy" decoding="async" />
             </span>
             <p style={{ marginTop: 16, maxWidth: 320 }}>
-              Extend+ Protection helps you repair, sell and upgrade your phone or laptop.
+              Extend+ Protection helps you sell and upgrade your phone or laptop.
             </p>
             <h4 style={{ marginTop: 20 }}>Follow us</h4>
             <div className="footer-social">

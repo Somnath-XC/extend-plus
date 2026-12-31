@@ -2,6 +2,8 @@ import { z } from "zod";
 import type { ExtendEligibility, ExtendFieldName, ExtendFormErrors, ExtendRegistrationValues } from "./types";
 
 const required = (label: string) => z.string().trim().min(1, `${label} is required`);
+/** May be left empty; the format is checked only when something is entered. */
+const optional = (format: RegExp, message: string) => z.string().trim().refine((v) => !v || format.test(v), message);
 
 /** Builds the schema from the eligibility rules so they can come from the API too. */
 export function buildExtendSchema(rules: ExtendEligibility) {
@@ -18,10 +20,10 @@ export function buildExtendSchema(rules: ExtendEligibility) {
       deviceAge: required("Device age"),
       invoiceValue: required("Invoice value"),
       purchaseSource: required("Purchase source"),
-      addressLine: required("Address").min(5, "Address must be at least 5 characters"),
-      city: required("City").regex(/^[A-Za-z .-]+$/, "Enter a valid city"),
-      state: required("State"),
-      pincode: required("Pincode").regex(/^[1-9]\d{5}$/, "Enter a valid 6-digit pincode"),
+      addressLine: optional(/^[\s\S]{5,}$/, "Address must be at least 5 characters"),
+      city: optional(/^[A-Za-z .-]+$/, "Enter a valid city"),
+      state: z.string(),
+      pincode: optional(/^[1-9]\d{5}$/, "Enter a valid 6-digit pincode"),
       acceptTerms: z.boolean().refine((v) => v, "Please accept the terms to continue"),
     })
     .superRefine((v, ctx) => {

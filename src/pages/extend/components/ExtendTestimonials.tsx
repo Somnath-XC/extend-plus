@@ -23,6 +23,8 @@ export function ExtendTestimonials({ content }: { content: ExtendTestimonialsCon
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [active, setActive] = useState(0);
   const items = content.items;
+  /** Looping and part-visible cards need at least three reviews; with fewer, show one full card at a time. */
+  const few = items.length < 3;
 
   const average = useMemo(() => items.reduce((s, t) => s + t.rating, 0) / Math.max(1, items.length), [items]);
 
@@ -56,16 +58,17 @@ export function ExtendTestimonials({ content }: { content: ExtendTestimonialsCon
             </div>
           </Reveal>
 
-          <div className="ext-testi-slider">
+          <div className={`ext-testi-slider ${few ? "few" : ""}`}>
             <Swiper
               modules={[Autoplay, A11y, Keyboard]}
               onSwiper={setSwiper}
               onSlideChange={(s) => setActive(s.realIndex)}
-              loop={items.length > 2}
+              loop={!few}
+              rewind={few}
               speed={600}
               spaceBetween={20}
-              slidesPerView={1.08}
-              breakpoints={{ 640: { slidesPerView: 1.4 }, 1100: { slidesPerView: 1.6 } }}
+              slidesPerView={few ? 1 : 1.08}
+              breakpoints={few ? undefined : { 640: { slidesPerView: 1.4 }, 1100: { slidesPerView: 1.6 } }}
               autoplay={reducedMotion() ? false : { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
               keyboard={{ enabled: true, onlyInViewport: true }}
               a11y={{ prevSlideMessage: "Previous review", nextSlideMessage: "Next review" }}

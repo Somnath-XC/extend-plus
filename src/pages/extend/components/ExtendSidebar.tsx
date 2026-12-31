@@ -18,7 +18,7 @@ export function ExtendSidebar({ content }: { content: ExtendSidebarContent }) {
       <div className="card card-pad ext-help">
         <h2 className="h3 ext-side-title">{content.help.title}</h2>
         <p className="muted small">{content.help.text}</p>
-        <a href={`mailto:${content.help.email}`}><Icon name="mail" /> {content.help.email}</a>
+        <a href={content.help.link.href} target="_blank" rel="noopener noreferrer">{content.help.link.label} <Icon name="arrow_forward" /></a>
       </div>
     </aside>
   );

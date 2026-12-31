@@ -133,16 +133,16 @@ export function ExtendRegistrationForm({ copy, options, eligibility }: Props) {
       <fieldset className="ext-fieldset" disabled={form.isSubmitting}>
         <legend>{copy.sections.address}</legend>
         <div className="form-grid">
-          <Field id="addressLine" label="Address" required error={errorFor("addressLine")} full>
+          <Field id="addressLine" label="Address" optional error={errorFor("addressLine")} full>
             <input {...bind("addressLine")} autoComplete="street-address" placeholder="House no., building, street, area" />
           </Field>
-          <Field id="city" label="City" required error={errorFor("city")}>
+          <Field id="city" label="City" optional error={errorFor("city")}>
             <input {...bind("city")} autoComplete="address-level2" placeholder="City" />
           </Field>
-          <Field id="state" label="State" required error={errorFor("state")}>
+          <Field id="state" label="State" optional error={errorFor("state")}>
             <Select {...bind("state")} options={options.states} placeholder="Select state" />
           </Field>
-          <Field id="pincode" label="Pincode" required error={errorFor("pincode")}>
+          <Field id="pincode" label="Pincode" optional error={errorFor("pincode")}>
             <input {...bind("pincode")} className={`${bind("pincode").className} mono`} inputMode="numeric" maxLength={6} autoComplete="postal-code" placeholder="6-digit pincode" />
           </Field>
         </div>

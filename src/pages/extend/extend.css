@@ -14,13 +14,13 @@
 .xc-v2 .ext-banner a.ext-link-on-ink:hover { color: #fff; opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .xc-v2 .ext-link-on-ink .icon { font-size: 18px; }
 
-.xc-v2 .ext-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); max-width: 580px; }
+.xc-v2 .ext-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); max-width: 580px; }
 .xc-v2 .ext-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .xc-v2 .ext-stats dt { margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, 0.62); }
 .xc-v2 .ext-stats dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: var(--tracking-display); color: #fff; }
 
 
-/* banner animation: a phone that plays repair, sell and upgrade */
+/* banner animation: a phone that plays sell and upgrade */
 .xc-v2 .ext-vis { display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0; text-align: center; }
 .xc-v2 .ext-ph-float { perspective: 1100px; animation: ext-float 6s ease-in-out infinite; }
 @keyframes ext-float { 50% { transform: translateY(-8px); } }
@@ -30,32 +30,16 @@
 .xc-v2 .ext-ph::before { left: -3px; top: 104px; height: 34px; box-shadow: 0 46px 0 #565d6c; }
 .xc-v2 .ext-ph::after { right: -4px; top: 128px; height: 58px; }
 .xc-v2 .ext-ph-screen { position: relative; height: 100%; border-radius: 34px; background: #05070b; overflow: hidden; isolation: isolate; text-align: left; }
-.xc-v2 .ext-ph-scene, .xc-v2 .ext-ph-home, .xc-v2 .ext-ph-app { position: absolute; inset: 0; }
+.xc-v2 .ext-ph-scene, .xc-v2 .ext-ph-app { position: absolute; inset: 0; }
 .xc-v2 .ext-ph-camera { position: absolute; top: 9px; left: 50%; width: 58px; height: 17px; border-radius: 10px; transform: translateX(-50%); background: radial-gradient(circle at 46px 50%, #24407a 0 2px, #0c1220 3px 5px, transparent 5.5px), #000; }
 .xc-v2 .ext-ph-glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 27%, transparent 27.5%); }
 .xc-v2 .ext-ph-status { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 2px 16px 0 20px; font-size: 10.5px; font-weight: 600; }
 .xc-v2 .ext-ph-status > span { display: flex; align-items: center; gap: 1px; }
 .xc-v2 .ext-ph-status .icon { font-size: 12px; }
 
-/* scene 1: home screen, broken glass, repair scan */
-.xc-v2 .ext-ph-home { color: #fff; background: radial-gradient(150px 150px at 85% 22%, #ff9a76, transparent 70%), radial-gradient(220px 220px at 5% 60%, #5b5bf0, transparent 70%), linear-gradient(170deg, #26186b 0%, #7a2f8f 50%, #142a63 100%); }
-.xc-v2 .ext-ph-clock { display: flex; flex-direction: column; align-items: center; margin-top: 44px; font-size: 11.5px; }
-.xc-v2 .ext-ph-clock b { font-family: var(--font-display); font-size: 46px; font-weight: 600; line-height: 1.1; }
-.xc-v2 .ext-ph-apps { position: absolute; inset: auto 14px 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; justify-items: center; }
-.xc-v2 .ext-ph-apps span:not(.icon) { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 8px -3px rgba(0, 0, 0, 0.5); }
-.xc-v2 .ext-ph-apps .icon { font-size: 20px; color: #fff; }
-.xc-v2 .ext-ph-broken { position: absolute; inset: 0; background: rgba(4, 6, 14, 0.42); }
-.xc-v2 .ext-ph-broken svg { width: 100%; height: 100%; }
-.xc-v2 .ext-ph-broken path { fill: none; stroke-linejoin: bevel; }
-.xc-v2 .ext-ph-broken .shade { stroke: rgba(0, 0, 0, 0.65); stroke-width: 1.8; transform: translate(1px, 1.2px); }
-.xc-v2 .ext-ph-broken .glass { stroke: rgba(255, 255, 255, 0.85); stroke-width: 0.7; }
-.xc-v2 .ext-ph-broken circle { fill: rgba(255, 255, 255, 0.55); }
-.xc-v2 .ext-ph-scan { position: absolute; left: 0; right: 0; height: 3px; background: #8fe3ff; box-shadow: 0 0 16px 5px rgba(100, 210, 255, 0.75); }
-.xc-v2 .ext-ph-note { position: absolute; top: 160px; left: 9px; right: 9px; display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 16px; background: rgba(255, 255, 255, 0.96); color: var(--text-secondary); font-size: 10.5px; line-height: 1.35; box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.55); }
-.xc-v2 .ext-ph-note b, .xc-v2 .ext-ph-offer b { display: block; color: var(--text-primary); font-size: 12px; }
-.xc-v2 .ext-ph-note .icon { font-size: 26px; color: var(--status-success); }
+.xc-v2 .ext-ph-offer b { display: block; color: var(--text-primary); font-size: 12px; }
 
-/* scenes 2 and 3: app screens */
+/* app screens */
 .xc-v2 .ext-ph-app { padding: 0 11px; background: #f3f6fc; color: var(--text-primary); }
 .xc-v2 .ext-ph-app .ext-ph-status { margin: 0 -11px; }
 .xc-v2 .ext-ph-title { display: flex; align-items: center; justify-content: space-between; margin: 10px 3px 12px; font-family: var(--font-display); font-size: 16px; }
@@ -170,7 +154,7 @@
 .xc-v2 .ext-page .ext-section .section-head { margin-bottom: 40px; }
 
 /* how it works */
-.xc-v2 .ext-steps { --step-gap: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--step-gap); }
+.xc-v2 .ext-steps { --step-gap: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--step-gap); }
 .xc-v2 .ext-step { position: relative; display: flex; flex-direction: column; gap: 10px; }
 /* arrow in the gap before each step; it belongs to the later card, which paints on top, so it is never clipped */
 .xc-v2 .ext-step:not(:first-child)::before { content: "arrow_forward"; font-family: "Material Symbols Outlined"; font-feature-settings: "liga"; position: absolute; left: calc(var(--step-gap) / -2); top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; border-radius: 50%; background: var(--brand-primary); color: #fff; font-size: 20px; line-height: 1; }
@@ -217,6 +201,7 @@
 .xc-v2 .ext-testi-count b { color: #fff; font-size: 16px; }
 
 .xc-v2 .ext-testi-slider { position: relative; min-width: 0; }
+.xc-v2 .ext-testi-slider.few { padding-right: 48px; }
 .xc-v2 .ext-testi-slider .swiper { padding: 12px 0 8px; overflow: hidden; }
 .xc-v2 .ext-slide { height: auto; display: flex; }
 .xc-v2 .ext-quote-card { position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; margin: 0; padding: 28px 28px 22px; border-radius: 22px; background: var(--surface-card); color: var(--text-primary); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55); opacity: 0.55; transform: scale(0.96); transition: opacity 0.45s, transform 0.45s; overflow: hidden; }
@@ -237,11 +222,11 @@
 
 @media (max-width: 960px) {
   .xc-v2 .ext-testi-band { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 36px 28px; }
-  .xc-v2 .ext-testi-intro { padding-right: 28px; }
+  .xc-v2 .ext-testi-intro, .xc-v2 .ext-testi-slider.few { padding-right: 28px; }
 }
 @media (max-width: 640px) {
   .xc-v2 .ext-testi-band { padding: 28px 0 28px 18px; border-radius: 20px; }
-  .xc-v2 .ext-testi-intro { padding-right: 18px; }
+  .xc-v2 .ext-testi-intro, .xc-v2 .ext-testi-slider.few { padding-right: 18px; }
   .xc-v2 .ext-quote-card { padding: 22px 20px 18px; }
   .xc-v2 .ext-quote-card blockquote { font-size: 15px; }
   .xc-v2 .ext-rating-v { font-size: 34px; }
